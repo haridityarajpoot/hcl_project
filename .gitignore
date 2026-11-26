@@ -1,0 +1,16 @@
+# Large raw/processed data files (>50 MB) — regenerate via python/covid19_cleaning_pipeline.py
+data/raw/*.csv
+data/processed/covid19_cleaned_enriched.csv
+data/processed/covid19_analytics.db
+data/processed/by_continent/
+
+# Keep smaller processed summaries, reports, and charts tracked
+!data/processed/covid19_weekly_summary.csv
+!data/processed/covid19_summary_report.xlsx
+
+# Python & IDE caches
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.vscode/
+.env

@@ -1,0 +1,7 @@
+rule_id,severity,description,count,timestamp
+AGG-01,INFO,OWID_* aggregate/subnational rows excluded,34124,2026-11-26T23:22:59.166809
+DQ-01,CRITICAL,"Duplicate (iso_code, date) rows coalesced",1408,2026-11-26T23:22:59.260384
+DQ-03,HIGH,Cumulative total_cases downward revisions (all),19,2026-11-26T23:22:59.711502
+DQ-03M,HIGH,"Cumulative total_cases downward revisions (> 1,000)",2,2026-11-26T23:22:59.711656
+DQ-03D,HIGH,Cumulative total_deaths downward revisions (all),12,2026-11-26T23:22:59.711703
+DQ-04B,MEDIUM,Null daily new_cases on existing rows zero-filled,5506,2026-11-26T23:23:02.665754
