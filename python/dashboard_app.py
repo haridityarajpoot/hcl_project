@@ -1224,6 +1224,32 @@ async function init() {
   buildComparisonChips();
   renderStaticTables(metaCache);
 
+  // Support optional URL parameters (?tab=overview|trends|compare|dq&country=USA&continent=...&granularity=weekly)
+  const urlParams = new URLSearchParams(window.location.search);
+  const qCont = urlParams.get("continent");
+  if (qCont && [...contSel.options].some(o => o.value === qCont)) {
+    contSel.value = qCont;
+    populateCountryDropdown(qCont);
+  }
+  const qCountry = urlParams.get("country");
+  if (qCountry && [...document.getElementById("countrySelect").options].some(o => o.value === qCountry)) {
+    document.getElementById("countrySelect").value = qCountry;
+  }
+  const qGran = urlParams.get("granularity");
+  if (qGran === "daily" || qGran === "weekly") {
+    document.getElementById("granularitySelect").value = qGran;
+  }
+  const qTab = urlParams.get("tab");
+  if (qTab) {
+    const targetBtn = document.querySelector(`.tab-btn[data-tab="${qTab}"]`);
+    if (targetBtn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      targetBtn.classList.add("active");
+      document.getElementById("tab-" + qTab).classList.add("active");
+    }
+  }
+
   contSel.onchange = () => {
     populateCountryDropdown(contSel.value);
     refreshDashboard();
